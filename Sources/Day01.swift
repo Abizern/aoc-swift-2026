@@ -1,20 +1,23 @@
+import AoCCommon
 import Foundation
 
 struct Day01: AdventDay, Sendable {
-  // Save your data in a corresponding text file in the `Data` directory.
-  let data: String
+  let sortedIds: [(Int, Int)]
   let day = 1
-  let puzzleName: String = "--- Day 0: Placeholder! ---"
+  let puzzleName: String = "--- Day 1: Dusty Shed ---"
 
   init(data: String) {
-    self.data = data
+    let counts = try! Dictionary(NumberList().parse(data).map { ($0, 1) }, uniquingKeysWith: +)
+    sortedIds = counts.sorted { $0.value > $1.value }
   }
 
-  // Replace this with your solution for the first part of the day's challenge.
+  /// => 558775350
   func part1() async throws -> Int {
-    0
+    sortedIds.prefix(3).map(\.0).reduce(1, *)
+  }
+
+  /// => 85599756
+  func part2() async throws -> Int {
+    sortedIds.suffix(3).map(\.0).reduce(1, *)
   }
 }
-
-// Add any extra code and types in here to separate it from the required behaviour
-extension Day01 {}

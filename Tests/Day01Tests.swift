@@ -1,40 +1,47 @@
 import Testing
-
 @testable import AdventOfCode
 
 @Suite("Day01 Tests")
 struct Day01Tests {
-  @Suite("Parser Tests")
-  struct ParserTests {
-    @Test("Test parser implementation")
-    func parseInput() {
-      let day = Day01(data: testInput)
-
-    }
-  }
-
   @Suite("Tests on sample inputs")
   struct SolutionsTests {
     let day = Day01(data: testInput)
 
-    @Test("Part1 example")
-    func testPart1() async throws {
-      await withKnownIssue {
-        let result = try await day.part1()
-        #expect(result == 10)
-      }
+    @Test
+    func `Part1 example`() async throws {
+      let result = try await day.part1()
+      #expect(result == 186_276)
     }
 
-    @Test("Part2 example")
-    func testPart2() async throws {
-      await withKnownIssue {
-        let result = try await day.part2()
-        #expect(result == 10)
-      }
+    @Test
+    func `Part2 example`() async throws {
+      let result = try await day.part2()
+      #expect(result == 193_050)
     }
   }
 }
 
 private let testInput =
   """
+  57
+  57
+  55
+  57
+  76
+  78
+  57
+  45
+  43
+  78
+  43
+  76
+  43
+  78
+  57
+  45
+  57
+  76
+  43
+  43
+  76
   """

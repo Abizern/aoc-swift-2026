@@ -29,7 +29,7 @@ struct PartUnimplemented: Error {
 }
 
 extension AdventDay {
-  // Find the challenge day from the type name.
+  /// Find the challenge day from the type name.
   static var day: Int {
     let typeName = String(reflecting: Self.self)
     guard let i = typeName.lastIndex(where: { !$0.isNumber }),
@@ -40,7 +40,8 @@ extension AdventDay {
         Day number not found in type name: \
         implement the static `day` property \
         or use the day number as your type's suffix (like `Day3`).")
-        """)
+        """,
+      )
     }
     return day
   }
@@ -51,20 +52,20 @@ extension AdventDay {
     Self.day
   }
 
-  // Default implementation so it doesn't break anything
-  // if this is forgotten.
+  /// Default implementation so it doesn't break anything
+  /// if this is forgotten.
   var puzzleName: String {
     "Day \(day)"
   }
 
-  // Default implementation of `part1` so there aren't any interruptions when
-  // just setting up.
+  /// Default implementation of `part1` so there aren't any interruptions when
+  /// just setting up.
   func part1() async throws -> Answer {
     throw PartUnimplemented(day: day, part: 1)
   }
 
-  // Default implementation of `part2`, so there aren't interruptions before
-  // working on `part1()`.
+  /// Default implementation of `part2`, so there aren't interruptions before
+  /// working on `part1()`.
   func part2() async throws -> Answer {
     throw PartUnimplemented(day: day, part: 2)
   }

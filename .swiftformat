@@ -1,3 +1,7 @@
+--min-version 0.64.7
+--swift-version 6.4
 --header strip
 --indent 2
 --import-grouping testable-last
+# withKnownIssue swallows errors; keep throws for when it's removed
+--disable redundantThrows

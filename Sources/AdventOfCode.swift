@@ -1,8 +1,8 @@
 import ArgumentParser
 
-// Add each new day implementation to this array:
+/// Add each new day implementation to this array:
 let allChallenges: [any AdventDay] = [
-  Day00(),
+  Day01(),
 ]
 
 @main
@@ -21,12 +21,12 @@ struct AdventOfCode: AsyncParsableCommand {
     get throws {
       if let day {
         if let challenge = allChallenges.first(where: { $0.day == day }) {
-          return challenge
+          challenge
         } else {
           throw ValidationError("No solution found for day \(day)")
         }
       } else {
-        return latestChallenge
+        latestChallenge
       }
     }
   }
@@ -46,11 +46,11 @@ struct AdventOfCode: AsyncParsableCommand {
       }
     }
     switch result! {
-    case .success(let success):
+    case let .success(success):
       print("\(named): \(success)")
-    case .failure(let failure as PartUnimplemented):
+    case let .failure(failure as PartUnimplemented):
       print("Day \(failure.day) part \(failure.part) unimplemented")
-    case .failure(let failure):
+    case let .failure(failure):
       print("\(named): Failed with error: \(failure)")
     }
     return timing

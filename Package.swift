@@ -3,6 +3,7 @@ import PackageDescription
 
 let dependencies: [Target.Dependency] = [
   .product(name: "Algorithms", package: "swift-algorithms"),
+  .product(name: "AoCCommon", package: "AoCCommon"),
   .product(name: "ArgumentParser", package: "swift-argument-parser"),
   .product(name: "Collections", package: "swift-collections"),
   .product(name: "Parsing", package: "swift-parsing"),
@@ -10,8 +11,12 @@ let dependencies: [Target.Dependency] = [
 
 let package = Package(
   name: "AdventOfCode",
-  platforms: [.macOS(.v15)],
+  platforms: [.macOS(.v27)],
   dependencies: [
+    //    .package(
+//      url: "https://github.com/Abizern/AoCCommon", .upToNextMinor(from: "0.3.0"),
+//    ),
+    .package(path: "../AoCCommon"),
     .package(
       url: "https://github.com/apple/swift-algorithms.git", .upToNextMinor(from: "1.2.0"),
     ),
