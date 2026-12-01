@@ -17,6 +17,8 @@ Based on the [swift-aoc-starter-example](https://github.com/apple/swift-aoc-star
 
 ## Challenges
 
+### Setup for each day
+
 The challenges assume three files (replace 00 with the day of the challenge).
 
 - `Sources/Data/day00.txt`: the input data provided for the challenge
@@ -46,7 +48,9 @@ let allChallenges: [any AdventDay] = [
 ]
 ```
 
-Then implement part 1 and 2. The `AdventOfCode.swift` file controls which challenge
+### Implement the solutions
+
+Implement part 1 and 2. The `AdventOfCode.swift` file controls which challenge
 is run with `swift run`. Add your new type to its `allChallenges` array. By default 
 it runs the most recent challenge.
 
