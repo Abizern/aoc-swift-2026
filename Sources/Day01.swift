@@ -7,7 +7,11 @@ struct Day01: AdventDay, Sendable {
   let puzzleName: String = "--- Day 1: Dusty Shed ---"
 
   init(data: String) {
-    let counts = try! Dictionary(NumberList().parse(data).map { ($0, 1) }, uniquingKeysWith: +)
+    let counts = try! Dictionary(
+      NumberList()
+        .parse(data.trimmingCharacters(in: .newlines))
+        .map { ($0, 1) },
+      uniquingKeysWith: +)
     sortedIds = counts.sorted { $0.value > $1.value }
   }
 
