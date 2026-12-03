@@ -6,8 +6,8 @@ struct Day02Tests {
   @Suite("Parser Tests")
   struct ParserTests {
     @Test
-    func `parser implementation`() {
-      let day = Day02(data: testInputs1.first!)
+    func `parser implementation`() throws {
+      let day = try Day02(data: #require(testInputs1.first))
       #expect(day.waypoints == [1, 4, 4, 5, 4])
     }
   }

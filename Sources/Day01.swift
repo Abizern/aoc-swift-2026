@@ -11,7 +11,8 @@ struct Day01: AdventDay, Sendable {
       NumberList()
         .parse(data.trimmingCharacters(in: .newlines))
         .map { ($0, 1) },
-      uniquingKeysWith: +)
+      uniquingKeysWith: +,
+    )
     sortedIds = counts.sorted { $0.value > $1.value }
   }
 

@@ -1,5 +1,5 @@
-import Foundation
 import AoCCommon
+import Foundation
 
 let Tree = Character("#")
 
@@ -16,26 +16,26 @@ struct Day03: AdventDay, Sendable {
     trees = grid.cells { $0 == Tree }
   }
 
-  // => 283
+  /// => 283
   func part1() async throws -> Int {
     countArrangements()
   }
 
-  // => 947
+  /// => 947
   func part2() async throws -> Int {
     countArrangements(rotated: true)
   }
 }
 
-extension Cell {
-  fileprivate func sameRow(_ other: Cell) -> Bool {
+private extension Cell {
+  func sameRow(_ other: Cell) -> Bool {
     // filters out self
-    self.row == other.row && self.col < other.col
+    row == other.row && col < other.col
   }
 
-  fileprivate func inSquare(_ other: Cell) -> Bool {
+  func inSquare(_ other: Cell) -> Bool {
     // filters out self
-    other.row >= self.row && other.col > self.col
+    other.row >= row && other.col > col
   }
 }
 
@@ -47,7 +47,7 @@ extension Day03 {
   func isValid(tl: Cell, tr: Cell) -> Bool {
     let dr = tr.row - tl.row
     let dc = tr.col - tl.col
-    let bl = Cell((tl.row + dc), (tl.col - dr))
+    let bl = Cell(tl.row + dc, tl.col - dr)
     let br = Cell(bl.row + dr, bl.col + dc)
 
     return isTree(cell: bl) && isTree(cell: br)

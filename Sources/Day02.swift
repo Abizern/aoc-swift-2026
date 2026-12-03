@@ -1,5 +1,5 @@
-import Foundation
 import AoCCommon
+import Foundation
 
 struct Day02: AdventDay, Sendable {
   // Save your data in a corresponding text file in the `Data` directory.
@@ -13,7 +13,7 @@ struct Day02: AdventDay, Sendable {
     waypoints = line.map(Self.waypointIdx)
   }
 
-  // => 3268
+  /// => 3268
   func part1() async throws -> Int {
     var current = 0
     var accum = 0
@@ -26,7 +26,7 @@ struct Day02: AdventDay, Sendable {
     return accum
   }
 
-  // => 5575
+  /// => 5575
   func part2() async throws -> Int {
     var current = 0
     var accum = 0
@@ -58,15 +58,18 @@ extension Day02 {
   /// Distance between waypoint indices
   func distance(_ start: Int, _ end: Int) -> Int {
     guard start != end else { return cycleLength }
-    return mod((end - start), cycleLength)
+    return mod(end - start, cycleLength)
   }
 
   func sortedWaypoints(waypoints: [Int]) -> [(Int, Int)] {
     let pairs = waypoints.frequencyPairs()
-    let red = pairs.first(where: { $0.0 == 0})
+    let red = pairs.first(where: { $0.0 == 0 })
     let rest = pairs.filter { $0.0 != 0 }.sorted { $0.0 > $1.0 }
 
-    if let red { return [red] + rest }
-    else { return rest }
+    if let red {
+      return [red] + rest
+    } else {
+      return rest
+    }
   }
 }
