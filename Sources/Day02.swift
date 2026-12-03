@@ -13,6 +13,7 @@ struct Day02: AdventDay, Sendable {
     waypoints = line.map(Self.waypointIdx)
   }
 
+  // => 3268
   func part1() async throws -> Int {
     var current = 0
     var accum = 0
@@ -25,6 +26,7 @@ struct Day02: AdventDay, Sendable {
     return accum
   }
 
+  // => 5575
   func part2() async throws -> Int {
     var current = 0
     var accum = 0
