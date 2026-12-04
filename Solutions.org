@@ -5,7 +5,7 @@
 |   1 | Dusty Shed           | ⭐      | ⭐     |                 |
 |   2 | Fulminating Farmland | ⭐      | ⭐     |                 |
 |   3 | Foggy Forest         | ⭐      | ⭐     |                 |
-|   4 |                      |        |       |                 |
+|   4 | Perilous Pier        | ⭐      | ⭐     |                 |
 |   5 |                      |        |       |                 |
 |   6 |                      |        |       |                 |
 |   7 |                      |        |       |                 |
@@ -19,6 +19,6 @@
 
 | Period                    | number |
 |---------------------------+--------|
-| Achieved during the month |      6 |
+| Achieved during the month |      8 |
 | Achieved later            |      0 |
-| Total                     |      6 |
+| Total                     |      8 |
